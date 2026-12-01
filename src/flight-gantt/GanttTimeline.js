@@ -458,6 +458,10 @@ export class GanttTimeline {
       const maxLeft = Number(n.dataset.end) - n.offsetWidth - 8;
       n.style.left = `${Math.min(Number(n.dataset.left), maxLeft)}px`;
     });
+    el.querySelectorAll('.fg-lab').forEach((n) => {                      // a label is never cut off by the right edge of the window: when its bar starts near that edge it starts earlier, even before its bar, so that it ends just inside the edge
+      const maxLeft = el.clientWidth - 8 - n.offsetWidth;
+      if (parseFloat(n.style.left) > maxLeft) n.style.left = `${Math.max(0, maxLeft)}px`;
+    });
     el.querySelectorAll('.fg-lab-chip[data-of]').forEach((n) => {     // a chip stays on its label's left edge, also while the label slides away with the end of its bar
       const lab = el.querySelector(`.fg-lab[data-lid="${n.dataset.of}"]`);
       if (lab) n.style.left = lab.style.left;
